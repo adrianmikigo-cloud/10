@@ -86,7 +86,7 @@ export function render(root, ctx) {
     setDocumentMeta({
       title: `Planer weekendowy ${formatDate(start, 'short')} | KOCIEWIE LIVE`,
       description: 'Wybierz wydarzenia na weekend na Kociewiu i pobierz plan jako plik ICS.',
-      canonical: `${getSiteUrl()}index.html#/planer`,
+      canonical: `${getSiteUrl()}zwykla/index.html#/planer`,
     });
     refreshReveals(page);
   };

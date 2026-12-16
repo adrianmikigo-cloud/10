@@ -83,7 +83,7 @@ export function render(root) {
   paint();
   window.addEventListener('kl:favorites', paint);
   window.addEventListener('kl:reminders', paint);
-  setDocumentMeta({ title: 'Przypomnienia | KOCIEWIE LIVE', description: 'Ustaw lokalne przypomnienia o ulubionych wydarzeniach.', canonical: `${getSiteUrl()}index.html#/powiadomienia` });
+  setDocumentMeta({ title: 'Przypomnienia | KOCIEWIE LIVE', description: 'Ustaw lokalne przypomnienia o ulubionych wydarzeniach.', canonical: `${getSiteUrl()}zwykla/index.html#/powiadomienia` });
   refreshReveals(page);
   return () => {
     window.removeEventListener('kl:favorites', paint);

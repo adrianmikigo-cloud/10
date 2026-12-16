@@ -41,7 +41,7 @@ export function render(root, ctx) {
   setDocumentMeta({
     title: 'Nie znaleziono strony — KOCIEWIE LIVE',
     description: 'Strona nie istnieje. Wróć do kalendarza wydarzeń w Kociewiu.',
-    canonical: `${getSiteUrl()}index.html#/404`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/404`,
   });
   refreshReveals(page);
   return undefined;

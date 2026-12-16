@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { parseHTML } from 'linkedom';
 
 const root = new URL('../', import.meta.url);
-const html = await readFile(new URL('zatwierdzanie.html', root), 'utf8');
+const html = await readFile(new URL('zwykla/zatwierdzanie.html', root), 'utf8');
 const script = await readFile(new URL('js/zatwierdzanie.js', root), 'utf8');
 const catalog = JSON.parse(await readFile(new URL('data/events.json', root), 'utf8'));
 
@@ -69,7 +69,7 @@ async function mount(memory = new Map(), options = {}) {
     Map,
     Promise,
     console,
-    location: { href: 'https://example.com/www32/zatwierdzanie.html' },
+    location: { href: 'https://example.com/www32/zwykla/zatwierdzanie.html' },
     navigator: {},
     matchMedia: () => ({ matches: false }),
     confirm: () => true,

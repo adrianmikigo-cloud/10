@@ -189,12 +189,12 @@ export function render(root, ctx) {
   setDocumentMeta({
     title: 'Kontakt — KOCIEWIE LIVE',
     description: 'Zgłoś wydarzenie, poprawkę danych lub błąd w portalu wydarzeń Kociewia. Formularz przygotowuje zgłoszenie do GitHub Issues.',
-    canonical: `${getSiteUrl()}index.html#/kontakt`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/kontakt`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
       name: 'Kontakt — KOCIEWIE LIVE',
-      url: `${getSiteUrl()}index.html#/kontakt`,
+      url: `${getSiteUrl()}zwykla/index.html#/kontakt`,
       inLanguage: 'pl-PL',
     },
   });

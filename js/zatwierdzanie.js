@@ -32,7 +32,7 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
 function safeUrl(value) {
   if (typeof value !== 'string' || !value.trim()) return '';
   try {
-    const base = globalThis.location?.href || 'https://kociewie.top/zatwierdzanie.html';
+    const base = globalThis.location?.href || 'https://kociewie.top/zwykla/zatwierdzanie.html';
     const url = new URL(value.trim(), base);
     return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
   } catch {
@@ -515,7 +515,7 @@ function renderReview() {
   const media = mediaView(event);
   const details = detailsView(event);
   const overall = overallStatus(event);
-  const publicUrl = `prosty.html?event=${encodeURIComponent(event.slug || event.id)}`;
+  const publicUrl = `../prosty/index.html?event=${encodeURIComponent(event.slug || event.id)}`;
   reviewPanel.innerHTML = `<article class="review-card">
     <header class="review-header">
       <div>

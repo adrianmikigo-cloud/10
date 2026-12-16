@@ -5,7 +5,7 @@
  */
 
 import { icon } from '../core/icons.js';
-import { esc } from '../core/dom.js';
+import { esc, assetRoot } from '../core/dom.js';
 import { link, setDocumentMeta } from '../core/router.js';
 import { allEvents, categories, locations, getConfig, getSiteUrl, sources, news } from '../core/data.js';
 import { pageHead } from '../components/pagehead.js';
@@ -246,7 +246,7 @@ export function render(root, ctx) {
               </form>`}
               <div class="scrape-github-run">
                 <a class="btn btn--outline" href="${esc(`${repoUrl}/actions/workflows/scrape-feeds.yml`)}" target="_blank" rel="noopener noreferrer">${icon('github')} Otwórz scraper w GitHub Actions ${icon('external')}</a>
-                <ol><li>Kliknij <strong>Run workflow</strong>. Zwykłe pobranie wybiera kanał; aby ponownie pobrać opisy, daty i grafiki z bezpośrednich linków już zapisanych w katalogu, zaznacz pole <code>catalog_details</code>. Obrazy dodawaj do strony dopiero po ręcznym sprawdzeniu, że przedstawiają dane wydarzenie — kolejka może zawierać także grafiki nawigacyjne lub reklamowe. Dla jednego wydarzenia użyj pola <code>event</code>.</li><li>Po zakończeniu otwórz artefakt <code>scrape-inbox-latest</code> i pobierz ZIP.</li><li>Rozpakuj ZIP i wczytaj <code>latest.json</code> tutaj. Sprawdź różnice, popraw dane w formularzu i ręcznie zaakceptuj; nic nie publikuje się automatycznie.</li><li>Aby przejrzeć wszystkie grafiki stron (również poboczne), uruchom z gałęzi roboczej także <code>publish_media_review</code>, scal PR z kolejką, a następnie użyj <a href="./source-media-review.html">podglądu zdjęć do ręcznej weryfikacji</a>.</li><li>Pełny przegląd wydarzeń, zdjęć i tekstów otworzysz na <a href="./event-review.html">wspólnej stronie redakcyjnej</a>. Teksty pobiera opcja <code>publish_text_review</code>; obrazy i teksty nadal wymagają osobnej ręcznej akceptacji i osobnego eksportu.</li></ol>
+                <ol><li>Kliknij <strong>Run workflow</strong>. Zwykłe pobranie wybiera kanał; aby ponownie pobrać opisy, daty i grafiki z bezpośrednich linków już zapisanych w katalogu, zaznacz pole <code>catalog_details</code>. Obrazy dodawaj do strony dopiero po ręcznym sprawdzeniu, że przedstawiają dane wydarzenie — kolejka może zawierać także grafiki nawigacyjne lub reklamowe. Dla jednego wydarzenia użyj pola <code>event</code>.</li><li>Po zakończeniu otwórz artefakt <code>scrape-inbox-latest</code> i pobierz ZIP.</li><li>Rozpakuj ZIP i wczytaj <code>latest.json</code> tutaj. Sprawdź różnice, popraw dane w formularzu i ręcznie zaakceptuj; nic nie publikuje się automatycznie.</li><li>Aby przejrzeć wszystkie grafiki stron (również poboczne), uruchom z gałęzi roboczej także <code>publish_media_review</code>, scal PR z kolejką, a następnie użyj <a href="${assetRoot()}zwykla/source-media-review.html">podglądu zdjęć do ręcznej weryfikacji</a>.</li><li>Pełny przegląd wydarzeń, zdjęć i tekstów otworzysz na <a href="${assetRoot()}zwykla/event-review.html">wspólnej stronie redakcyjnej</a>. Teksty pobiera opcja <code>publish_text_review</code>; obrazy i teksty nadal wymagają osobnej ręcznej akceptacji i osobnego eksportu.</li></ol>
               </div>
               <details class="scrape-local-run"><summary>Uruchom lokalny panel z przyciskiem scrapowania</summary><pre><code>python3 -m venv .venv
 .venv/bin/pip install -r www32/scripts/scrapling-requirements.txt
@@ -728,7 +728,7 @@ SCRAPLING_PYTHON="$PWD/.venv/bin/python" npm run moderation --prefix www32/scrip
   setDocumentMeta({
     title: moderationOnly ? 'Moderacja scrapera — KOCIEWIE LIVE' : 'Panel redakcyjny — KOCIEWIE LIVE',
     description: moderationOnly ? 'Lokalny przegląd kandydatów wydarzeń z RSS i iCalendar. Weryfikacja i decyzje w przeglądarce, bez automatycznej publikacji.' : 'Statyczny workflow dodawania wydarzeń: szkic lokalny, eksport JSON, walidacja i publikacja przez GitHub Pages. Bez backendu i bez danych logowania w kodzie.',
-    canonical: `${getSiteUrl()}index.html#/${moderationOnly ? 'moderacja' : 'admin'}`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/${moderationOnly ? 'moderacja' : 'admin'}`,
   });
   refreshReveals(page);
   return undefined;

@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { parseHTML } from 'linkedom';
 
 const root = new URL('../', import.meta.url);
-const page = await readFile(new URL('event-review.html', root), 'utf8');
+const page = await readFile(new URL('zwykla/event-review.html', root), 'utf8');
 const files = ['source-event-media-review.json', 'source-event-text-review.json', 'source-event-media.json', 'events.json', 'thumbnail-places.json'];
 const bodies = Object.fromEntries(await Promise.all(files.map(async name => [name, JSON.parse(await readFile(new URL(`data/${name}`, root), 'utf8'))])));
 const memory = new Map();

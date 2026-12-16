@@ -115,12 +115,12 @@ export function render(root, ctx) {
   setDocumentMeta({
     title: 'Źródła danych — KOCIEWIE LIVE',
     description: 'Katalog źródeł wydarzeń w Kociewiu: instytucje kultury, gminy i regionalne kalendarze. Zasady weryfikacji i oznaczania źródeł pośrednich.',
-    canonical: `${getSiteUrl()}index.html#/zrodla`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/zrodla`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'Źródła danych portalu KOCIEWIE LIVE',
-      url: `${getSiteUrl()}index.html#/zrodla`,
+      url: `${getSiteUrl()}zwykla/index.html#/zrodla`,
       inLanguage: 'pl-PL',
     },
   });

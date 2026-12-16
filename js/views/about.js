@@ -136,12 +136,12 @@ export function render(root, ctx) {
   setDocumentMeta({
     title: 'O portalu — KOCIEWIE LIVE',
     description: 'Regionalny portal wydarzeń Kociewia: zasady danych, źródła, architektura statyczna, osiem układów i siedem motywów.',
-    canonical: `${site}index.html#/o-portalu`,
+    canonical: `${site}zwykla/index.html#/o-portalu`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
       name: 'O portalu KOCIEWIE LIVE',
-      url: `${site}index.html#/o-portalu`,
+      url: `${site}zwykla/index.html#/o-portalu`,
       inLanguage: 'pl-PL',
       about: { '@type': 'Thing', name: 'Kociewie' },
     },

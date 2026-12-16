@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { parseHTML } from 'linkedom';
 
-const html=await readFile(new URL('../prosty-admin.html',import.meta.url),'utf8');
+const html=await readFile(new URL('../prosty/admin.html',import.meta.url),'utf8');
 const script=await readFile(new URL('../js/prosty-admin.js',import.meta.url),'utf8');
 const fixture=[{id:'one',title:'Pierwsze',startDate:'2027-01-01',city:'Tczew',image:{jpg:'approved.jpg'},gallery:[{jpg:'approved.jpg'}],sourceUrl:'https://example.com/one',isFree:false},{id:'two',title:'Drugie',startDate:'2027-01-02',city:'Świecie',image:{jpg:'existing.jpg'}}];
 const data={'events.json':fixture,'source-event-media-review.json':{events:{one:{images:['https://example.com/old.jpg','https://example.com/new.jpg']}}},'source-event-media.json':{events:{one:{images:['https://example.com/old.jpg']}}},'source-event-text-review.json':{events:{one:{text:'Tekst źródłowy'}}}};
@@ -15,7 +15,7 @@ async function mount(memory=new Map(), opts={}) {
  const fetch=async path=>{const name=path.split('/').at(-1).split('?')[0];requests[name]=(requests[name]||0)+1;if(opts.retry&&name==='events.json'&&requests[name]===1)return {ok:true,json:async()=>{throw Error('empty')}};return {ok:true,json:async()=>name==='events.json'&&opts.events?opts.events:data[name]}};
  class FakeURL extends URL {} FakeURL.createObjectURL=x=>{blob=x;return 'blob:test'};FakeURL.revokeObjectURL=()=>{};
  const Clock = opts.now ? class extends Date { constructor(...args) { super(...(args.length ? args : [opts.now])); } static now() { return new Date(opts.now).getTime(); } } : Date;
- const context={document,localStorage,fetch,URL:FakeURL,Blob,Date:Clock,Set,Map,Promise,console,location:{href:'https://example.com/prosty-admin.html'},navigator:{},matchMedia:()=>({matches:false}),setTimeout};
+ const context={document,localStorage,fetch,URL:FakeURL,Blob,Date:Clock,Set,Map,Promise,console,location:{href:'https://example.com/prosty/admin.html'},navigator:{},matchMedia:()=>({matches:false}),setTimeout};
  vm.runInNewContext(script,context);await new Promise(r=>setTimeout(r,15));
  const click=el=>el.dispatchEvent(new window.Event('click',{bubbles:true}));
  const input=(el,value,type='input')=>{if(el.tagName==='SELECT'){for(const option of el.querySelectorAll('option')) option.removeAttribute('selected');el.querySelector(`option[value="${value}"]`).setAttribute('selected','');}else el.value=value;el.dispatchEvent(new window.Event(type,{bubbles:true}));};

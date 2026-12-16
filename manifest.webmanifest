@@ -5,7 +5,7 @@
   "description": "Regionalny portal wydarzeń Kociewia: koncerty, festiwale, teatr, sport, warsztaty, jarmarki i inicjatywy lokalne. Sprawdzony kalendarz, mapa i wyszukiwarka wydarzeń.",
   "lang": "pl-PL",
   "dir": "ltr",
-  "start_url": "./",
+  "start_url": "./zwykla/",
   "scope": "./",
   "display": "standalone",
   "display_override": [
@@ -49,7 +49,7 @@
     {
       "name": "Planer weekendowy",
       "short_name": "Plan weekend",
-      "url": "./index.html#/planer",
+      "url": "./zwykla/index.html#/planer",
       "icons": [
         {
           "src": "assets/icons/favicon.svg",
@@ -61,7 +61,7 @@
     {
       "name": "Ulubione wydarzenia",
       "short_name": "Ulubione",
-      "url": "./index.html#/wydarzenia?ulubione=1",
+      "url": "./zwykla/index.html#/wydarzenia?ulubione=1",
       "icons": [
         {
           "src": "assets/icons/favicon.svg",

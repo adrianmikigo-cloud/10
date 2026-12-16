@@ -1,7 +1,7 @@
 /** KOCIEWIE LIVE — stopka: nawigacja, instytucje, informacje o danych. */
 
 import { icon } from '../core/icons.js';
-import { esc, href } from '../core/dom.js';
+import { esc, href, assetRoot } from '../core/dom.js';
 import { link } from '../core/router.js';
 import { locations } from '../core/data.js';
 
@@ -57,7 +57,7 @@ export function renderFooter(state) {
         <ul>
           ${favorites.map((item) => `<li><a href="${link(`/${item.path}`)}">${esc(item.label)}${icon('arrow-right')}</a></li>`).join('')}
           <li><a href="${link('/mapa')}">Mapa wydarzeń${icon('arrow-right')}</a></li>
-          <li><a href="plansze.html">Plansze promocyjne (4K)${icon('arrow-right')}</a></li>
+          <li><a href="${assetRoot()}zwykla/plansze.html">Plansze promocyjne (4K)${icon('arrow-right')}</a></li>
         </ul>
       </div>
 

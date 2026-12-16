@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const page = await readFile(new URL('../source-media-review.html', import.meta.url), 'utf8');
+const page = await readFile(new URL('../zwykla/source-media-review.html', import.meta.url), 'utf8');
 const queue = JSON.parse(await readFile(new URL('../data/source-event-media-review.json', import.meta.url), 'utf8'));
-assert.match(page, /fetch\('\.\/data\/source-event-media-review\.json'\)/);
+assert.match(page, /fetch\('\.\.\/data\/source-event-media-review\.json'\)/);
 assert.match(page, /Uznaj za pasujące/);
 assert.match(page, /Pobierz JSON/);
 assert.match(page, /Sam wybór nie zmienia strony wydarzeń/);
@@ -32,6 +32,6 @@ for (const [id, record] of Object.entries(queue.events || {})) {
     assert.ok(!approvedImages.has(imageUrl), `already approved image must not reappear in review: ${imageUrl}`);
   }
 }
-const main = await readFile(new URL('../linki-do-wydarzen.html', import.meta.url), 'utf8');
+const main = await readFile(new URL('../zwykla/linki-do-wydarzen.html', import.meta.url), 'utf8');
 assert.doesNotMatch(main, /source-event-media-review\.json/, 'unapproved candidates must never load in the public event gallery');
 console.log('OK: review page offers local manual selection/export; public event listing does not load unapproved candidates.');

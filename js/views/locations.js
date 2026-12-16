@@ -63,12 +63,12 @@ export function renderIndex(root, ctx) {
   setDocumentMeta({
     title: 'Miejscowości Kociewia — wydarzenia i miejsca | KOCIEWIE LIVE',
     description: 'Starogard Gdański, Tczew, Pelplin, Gniew, Skarszewy, Zblewo i inne miejscowości Kociewia. Wydarzenia, zabytki i kalendarz regionalny.',
-    canonical: `${getSiteUrl()}index.html#/miejscowosci`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/miejscowosci`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'Miejscowości Kociewia',
-      url: `${getSiteUrl()}index.html#/miejscowosci`,
+      url: `${getSiteUrl()}zwykla/index.html#/miejscowosci`,
       inLanguage: 'pl-PL',
     },
   });
@@ -178,7 +178,7 @@ export function renderDetail(root, ctx) {
   setDocumentMeta({
     title: `${location.name} — wydarzenia i miejsca | KOCIEWIE LIVE`,
     description: `${location.description || ''} Nadchodzące wydarzenia w ${location.name}: ${counts[id] || 0}. Kalendarz, mapa i linki do źródeł.`.slice(0, 300),
-    canonical: `${getSiteUrl()}index.html#/miejscowosc/${id}`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/miejscowosc/${id}`,
     image: `${getSiteUrl()}${location.image?.jpg || ''}`,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -187,7 +187,7 @@ export function renderDetail(root, ctx) {
       description: location.description,
       address: { '@type': 'PostalAddress', addressLocality: location.name, addressRegion: 'Pomorskie', addressCountry: 'PL' },
       geo: { '@type': 'GeoCoordinates', latitude: location.lat, longitude: location.lng },
-      url: `${getSiteUrl()}index.html#/miejscowosc/${id}`,
+      url: `${getSiteUrl()}zwykla/index.html#/miejscowosc/${id}`,
     },
   });
   refreshReveals(page);
