@@ -178,7 +178,7 @@ $('#export').addEventListener('click',()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='wydarzenia-zatwierdzone-do-publikacji.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 async function load(name) {
-  for (let n=0;n<3;n++) {try {const r=await fetch(`./data/${name}${n?`?retry=${Date.now()}-${n}`:''}`,{cache:'no-store'});if(!r.ok)throw Error(`HTTP ${r.status}`);return await r.json();} catch(e) {if(n===2)throw Error(`${name}: ${e.message}`);}}
+  for (let n=0;n<3;n++) {try {const r=await fetch(`../data/${name}${n?`?retry=${Date.now()}-${n}`:''}`,{cache:'no-store'});if(!r.ok)throw Error(`HTTP ${r.status}`);return await r.json();} catch(e) {if(n===2)throw Error(`${name}: ${e.message}`);}}
 }
 async function init() {
   try {

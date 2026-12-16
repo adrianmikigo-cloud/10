@@ -59,7 +59,7 @@ for (const [eventId, imageUrl] of Object.entries({
   'star-wars-x-wing-gra-figurkowo-planszowa-swiecie-2026': 'https://ckswiecie.eu/media/djevents/images/855-star-wars-x-wing-gra-figurko-planszowa/770x512-crop-80-maj_600_x_600_px_44.png',
 })) {
   const event = catalog.get(eventId);
-  const page = await readFile(new URL(`../wydarzenia/${event.slug}.html`, import.meta.url), 'utf8');
+  const page = await readFile(new URL(`../zwykla/wydarzenia/${event.slug}.html`, import.meta.url), 'utf8');
   assert.ok(page.includes(`<meta property="og:image" content="${imageUrl}">`), `static event page must use the approved source image: ${eventId}`);
 }
 console.log(`OK: ${Object.keys(media.events).length} curated source-media record(s), exact catalog source URL, HTTPS and explicitly approved image origins, max 12 images.`);

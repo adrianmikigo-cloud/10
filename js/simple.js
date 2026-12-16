@@ -43,7 +43,7 @@ function syncView() {
 }
 
 function sectionUrl(section) {
-  return `prosty.html?section=${encodeURIComponent(section)}`;
+  return `index.html?section=${encodeURIComponent(section)}`;
 }
 
 function renderMenu(navigation) {
@@ -90,7 +90,7 @@ function cardMarkup(event) {
   const date = event.startDate ? formatDate(event.startDate, 'long') : 'Termin niepodany';
   const time = event.startTime ? ` · ${formatTime(event.startTime)}` : '';
   const price = event.isFree === true ? 'Wstęp wolny' : event.price || 'Sprawdź szczegóły';
-  const detailUrl = `prosty.html?event=${encodeURIComponent(event.slug)}`;
+  const detailUrl = `index.html?event=${encodeURIComponent(event.slug)}`;
   return `<article class="event-card">
     <a class="event-card__image-link" href="${detailUrl}" aria-label="Szczegóły: ${esc(event.title)}"><div class="event-card__image">${image}</div></a>
     <div class="event-card__body">
@@ -234,7 +234,7 @@ function editorialParagraphs(text, event = {}) {
 
 function eventShareUrl(event) {
   try {
-    return new URL(`wydarzenia/${encodeURIComponent(event.slug)}.html`, location.href).href;
+    return new URL(`${assetRoot()}zwykla/wydarzenia/${encodeURIComponent(event.slug)}.html`, location.href).href;
   } catch {
     return location.href;
   }
@@ -350,7 +350,7 @@ function subpageHeader(eyebrow, title, lead = '') {
 function renderCategoriesPage() {
   const items = categories().map((category) => {
     const count = events.filter((event) => event.category === category.id || (event.categories || []).includes(category.id)).length;
-    return `<a class="directory-card" href="prosty.html?section=wydarzenia&category=${encodeURIComponent(category.id)}"><span class="directory-card__icon" style="--directory-color:${esc(category.color || '#176b4b')}">${esc(category.label.slice(0, 1))}</span><span><strong>${esc(category.label)}</strong><small>${count} wydarzeń</small></span><span aria-hidden="true">›</span></a>`;
+    return `<a class="directory-card" href="index.html?section=wydarzenia&category=${encodeURIComponent(category.id)}"><span class="directory-card__icon" style="--directory-color:${esc(category.color || '#176b4b')}">${esc(category.label.slice(0, 1))}</span><span><strong>${esc(category.label)}</strong><small>${count} wydarzeń</small></span><span aria-hidden="true">›</span></a>`;
   }).join('');
   document.querySelector('#main').innerHTML = `<div class="simple-subpage">${subpageHeader('Odkrywaj', 'Kategorie', 'Wybierz temat, aby zawęzić listę wydarzeń.') }<div class="directory-grid">${items}</div></div>`;
 }
@@ -361,7 +361,7 @@ function renderLocationsPage(showMap = false) {
     const mapUrl = Number.isFinite(location.lat) && Number.isFinite(location.lng)
       ? `https://www.openstreetmap.org/?mlat=${location.lat}&mlon=${location.lng}#map=13/${location.lat}/${location.lng}`
       : '';
-    return `<article class="directory-card directory-card--location"><a href="prosty.html?section=wydarzenia&location=${encodeURIComponent(location.id)}"><span class="directory-card__icon" aria-hidden="true">⌖</span><span><strong>${esc(location.name)}</strong><small>${count} wydarzeń</small></span><span aria-hidden="true">›</span></a>${showMap && mapUrl ? `<a class="directory-card__map" href="${mapUrl}" target="_blank" rel="noopener noreferrer">Otwórz mapę ↗</a>` : ''}</article>`;
+    return `<article class="directory-card directory-card--location"><a href="index.html?section=wydarzenia&location=${encodeURIComponent(location.id)}"><span class="directory-card__icon" aria-hidden="true">⌖</span><span><strong>${esc(location.name)}</strong><small>${count} wydarzeń</small></span><span aria-hidden="true">›</span></a>${showMap && mapUrl ? `<a class="directory-card__map" href="${mapUrl}" target="_blank" rel="noopener noreferrer">Otwórz mapę ↗</a>` : ''}</article>`;
   }).join('');
   const title = showMap ? 'Mapa regionu' : 'Miejscowości';
   const lead = showMap ? 'Wybierz miejscowość, aby zobaczyć wydarzenia i otworzyć jej położenie na mapie.' : 'Wydarzenia w miastach i miejscowościach Kociewia.';
@@ -399,7 +399,7 @@ function renderCalendarPage(month = todayISO().slice(0, 7)) {
       </div>
       <div class="calendar-results-head">
         <p id="calendarResultsCount" aria-live="polite">Wczytywanie wydarzeń…</p>
-        <a href="prosty.html?section=wydarzenia">Wróć do listy ↗</a>
+        <a href="index.html?section=wydarzenia">Wróć do listy ↗</a>
       </div>
       <div class="fullcalendar" id="fullCalendar"></div>
     </section>
@@ -408,7 +408,7 @@ function renderCalendarPage(month = todayISO().slice(0, 7)) {
   const mount = document.querySelector('#fullCalendar');
   const CalendarClass = window.FullCalendar?.Calendar;
   if (!CalendarClass) {
-    mount.innerHTML = '<div class="simple-empty">Nie udało się uruchomić kalendarza. <a href="prosty.html?section=wydarzenia">Przejdź do listy wydarzeń</a>.</div>';
+    mount.innerHTML = '<div class="simple-empty">Nie udało się uruchomić kalendarza. <a href="index.html?section=wydarzenia">Przejdź do listy wydarzeń</a>.</div>';
     return;
   }
 
@@ -521,7 +521,7 @@ function renderCalendarPage(month = todayISO().slice(0, 7)) {
     eventClick: (info) => {
       info.jsEvent.preventDefault();
       const slug = info.event.extendedProps.slug;
-      if (slug) window.location.href = `prosty.html?event=${encodeURIComponent(slug)}`;
+      if (slug) window.location.href = `index.html?event=${encodeURIComponent(slug)}`;
     },
     datesSet: (info) => syncUrl(info.view.currentStart),
   });
@@ -538,11 +538,11 @@ function renderNewsPage(newsId = '') {
   if (newsId && article) {
     const relatedEvent = events.find((event) => event.id === article.eventId);
     document.querySelector('#main').innerHTML = `<div class="simple-subpage">${subpageHeader(article.typeLabel || 'Aktualności', article.title, article.lead)}
-      <article class="simple-article">${(article.body || []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}<div class="simple-detail__actions"><a class="simple-action" href="${esc(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">Oryginalne źródło ↗</a>${relatedEvent ? `<a class="simple-action simple-action--primary" href="prosty.html?event=${encodeURIComponent(relatedEvent.slug)}">Zobacz wydarzenie</a>` : ''}</div></article></div>`;
+      <article class="simple-article">${(article.body || []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}<div class="simple-detail__actions"><a class="simple-action" href="${esc(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">Oryginalne źródło ↗</a>${relatedEvent ? `<a class="simple-action simple-action--primary" href="index.html?event=${encodeURIComponent(relatedEvent.slug)}">Zobacz wydarzenie</a>` : ''}</div></article></div>`;
     document.title = `${article.title} | KOCIEWIE LIVE`;
     return;
   }
-  const cards = items.map((item) => `<article class="simple-news-card"><p class="simple-eyebrow">${esc(item.typeLabel || 'Aktualności')} · ${esc(item.addedAt || '')}</p><h2><a href="prosty.html?section=aktualnosci&news=${encodeURIComponent(item.id)}">${esc(item.title)}</a></h2><p>${esc(item.lead || '')}</p><div class="simple-detail__actions"><a class="simple-action simple-action--primary" href="prosty.html?section=aktualnosci&news=${encodeURIComponent(item.id)}">Czytaj</a><a class="simple-action" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Źródło ↗</a></div></article>`).join('');
+  const cards = items.map((item) => `<article class="simple-news-card"><p class="simple-eyebrow">${esc(item.typeLabel || 'Aktualności')} · ${esc(item.addedAt || '')}</p><h2><a href="index.html?section=aktualnosci&news=${encodeURIComponent(item.id)}">${esc(item.title)}</a></h2><p>${esc(item.lead || '')}</p><div class="simple-detail__actions"><a class="simple-action simple-action--primary" href="index.html?section=aktualnosci&news=${encodeURIComponent(item.id)}">Czytaj</a><a class="simple-action" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Źródło ↗</a></div></article>`).join('');
   document.querySelector('#main').innerHTML = `<div class="simple-subpage">${subpageHeader('Z regionu', 'Aktualności', 'Zapowiedzi i informacje powiązane z wydarzeniami na Kociewiu.')}<div class="simple-news-list">${cards || '<div class="simple-empty">Brak aktualności.</div>'}</div></div>`;
 }
 
@@ -669,7 +669,7 @@ try {
   if (detailId) {
     const event = events.find((item) => item.slug === detailId || item.id === detailId);
     if (event) renderDetail(event);
-    else document.querySelector('#main').innerHTML = '<div class="simple-empty">Nie znaleziono wydarzenia. <a href="prosty.html">Wróć do listy</a>.</div>';
+    else document.querySelector('#main').innerHTML = '<div class="simple-empty">Nie znaleziono wydarzenia. <a href="index.html">Wróć do listy</a>.</div>';
   } else {
     renderSection(params.get('section') || 'wydarzenia', params);
     if (params.get('focus') === '1') searchInput?.focus();

@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const page = await readFile(new URL('../linki-do-wydarzen.html', import.meta.url), 'utf8');
+const page = await readFile(new URL('../zwykla/linki-do-wydarzen.html', import.meta.url), 'utf8');
 const events = JSON.parse(await readFile(new URL('../data/events.json', import.meta.url), 'utf8'));
 assert.ok(events.length > 0, 'the catalog must contain events');
-assert.match(page, /fetch\('\.\/data\/events\.json'\)/, 'the page loads the catalog relative to its Pages path');
-assert.match(page, /fetch\('\.\/data\/source-event-media\.json'\)/, 'the page loads source image links relative to its Pages path');
-assert.match(page, /fetch\('\.\/data\/source-event-text\.json'\)/, 'the page loads approved source text relative to its Pages path');
+assert.match(page, /fetch\('\.\.\/data\/events\.json'\)/, 'the page loads the catalog relative to its Pages path');
+assert.match(page, /fetch\('\.\.\/data\/source-event-media\.json'\)/, 'the page loads source image links relative to its Pages path');
+assert.match(page, /fetch\('\.\.\/data\/source-event-text\.json'\)/, 'the page loads approved source text relative to its Pages path');
 assert.match(page, /Rozwinięte informacje ze źródła/);
 assert.doesNotMatch(page, /source-event-text-review\.json/, 'public listing must not load unapproved source text');
 assert.match(page, /Zdjęcia i plakaty ze strony źródłowej/);

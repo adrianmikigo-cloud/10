@@ -169,12 +169,12 @@ export function render(root, ctx) {
   setDocumentMeta({
     title: `Kalendarz wydarzeń — ${anchorLabel} | KOCIEWIE LIVE`,
     description: `Kalendarz wydarzeń w Kociewiu: widok miesiąca, tygodnia i listy, filtry kategorii oraz miejscowości. ${anchorLabel}.`,
-    canonical: `${getSiteUrl()}index.html#/kalendarz`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/kalendarz`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: `Kalendarz wydarzeń — ${anchorLabel}`,
-      url: `${getSiteUrl()}index.html#/kalendarz`,
+      url: `${getSiteUrl()}zwykla/index.html#/kalendarz`,
       inLanguage: 'pl-PL',
       isPartOf: { '@type': 'WebSite', name: 'KOCIEWIE LIVE', url: getSiteUrl() },
     },

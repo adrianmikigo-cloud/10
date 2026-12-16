@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { parseHTML } from 'linkedom';
 
-const page = await readFile(new URL('../event-review.html', import.meta.url), 'utf8');
+const page = await readFile(new URL('../zwykla/event-review.html', import.meta.url), 'utf8');
 assert.match(page, /Wspólny przegląd wydarzeń, zdjęć i pełnych tekstów/);
 assert.match(page, /source-event-media-review\.json/);
 assert.match(page, /source-event-text-review\.json/);

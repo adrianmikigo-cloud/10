@@ -1161,7 +1161,7 @@ export function render(root, ctx) {
       description: site.description,
       potentialAction: {
         '@type': 'SearchAction',
-        target: `${getSiteUrl()}index.html#/wydarzenia?q={search_term_string}`,
+        target: `${getSiteUrl()}zwykla/index.html#/wydarzenia?q={search_term_string}`,
         'query-input': 'required name=search_term_string',
       },
     },

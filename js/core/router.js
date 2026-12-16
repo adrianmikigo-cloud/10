@@ -4,7 +4,7 @@
  * adresu, więc każdy widok można udostępnić lub dodać do zakładek.
  */
 
-import { assetRoot } from './dom.js';
+import { indexLink } from './dom.js';
 
 const listeners = new Set();
 let current = null;
@@ -43,9 +43,7 @@ export function buildHash(route, params = {}) {
 
 /** Link do trasy — z prefiksem dla statycznych podstron wydarzeń. */
 export function link(route, params = {}) {
-  const hash = buildHash(route, params);
-  const root = assetRoot();
-  return root ? `${root}index.html${hash}` : hash;
+  return indexLink(buildHash(route, params));
 }
 
 export function currentRoute() {

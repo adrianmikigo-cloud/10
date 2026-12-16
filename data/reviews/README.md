@@ -14,7 +14,7 @@ Obecne zbiory:
   `star-wars-x-wing-gra-figurkowo-planszowa-swiecie-2026`,
   `wigilijne-spotkanie-tczewian-tczew-2026`); `autoPublish: false`.
 
-Raporty z osobnej strony `zatwierdzanie.html` używają formatu
+Raporty z osobnej strony `zwykla/zatwierdzanie.html` używają formatu
 `kociewie-content-approval-v1`. Zawierają decyzje dla treści, danych i
 multimediów oraz statusy `pending`, `approved`, `changes`, `rejected` i
 `outdated`. Status `outdated` oznacza, że katalog zmienił się po decyzji —

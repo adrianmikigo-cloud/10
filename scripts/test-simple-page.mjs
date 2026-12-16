@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { parseHTML } from 'linkedom';
 
-const html = await readFile(new URL('../prosty.html', import.meta.url), 'utf8');
+const html = await readFile(new URL('../prosty/index.html', import.meta.url), 'utf8');
 const script = await readFile(new URL('../js/simple.js', import.meta.url), 'utf8');
 const css = await readFile(new URL('../css/simple.css', import.meta.url), 'utf8');
 const eventDetailCss = await readFile(new URL('../css/views.css', import.meta.url), 'utf8');
-const home = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const home = await readFile(new URL('../zwykla/index.html', import.meta.url), 'utf8');
 const header = await readFile(new URL('../js/components/header.js', import.meta.url), 'utf8');
 const serviceWorker = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
 const catalog = JSON.parse(await readFile(new URL('../data/events.json', import.meta.url), 'utf8'));
@@ -34,7 +34,7 @@ assert.match(css, /\.event-card__image img \{[^}]*object-position: center top/s,
 assert.match(css, /object-position: 50% 0 !important/, 'thumbnail crops stay anchored to the top even with inline crop metadata');
 assert.match(script, /approvedEventThumbnail\(event\)/, 'the simplified page uses only approved event-specific images');
 assert.match(script, /baseEvents\(\)/, 'the same public event catalog powers the simplified page');
-assert.match(script, /prosty\.html\?event=\$\{encodeURIComponent\(event\.slug\)\}/, 'event cards open details in the simplified design');
+assert.match(script, /index\.html\?event=\$\{encodeURIComponent\(event\.slug\)\}/, 'event cards open details in the simplified design');
 assert.match(script, /function renderDetail\(event\)/, 'the new page includes an event detail view in the same simple template');
 assert.doesNotMatch(script, /Otwórz oryginalną grafikę/, 'the original-image link label is removed');
 assert.doesNotMatch(script, /Grafika wydarzenia/, 'the source caption under the artwork is removed');
@@ -72,20 +72,20 @@ for (const name of ['calendar', 'clock', 'pin', 'map', 'ticket', 'building', 'in
 assert.match(html, /assets\/icons\/event-icons\.svg/, 'the simple page preloads the icon pack');
 assert.match(script, /assets\/icons\/event-icons\.svg#/, 'the detail view renders icons from the SVG pack');
 assert.match(css, /simple-detail__fact--calendar/, 'fact icons have larger pastel badges');
-assert.match(home, /location\.replace\('prosty\.html'\)/, 'the Pages home opens the simplified version automatically on phones');
-assert.match(header, /assetRoot\(\)\}prosty\.html/, 'desktop site navigation links to the simplified page');
-assert.match(serviceWorker, /kl-www32-v19/);
-assert.match(serviceWorker, /'\.\/prosty\.html'/, 'the simplified page is included in the offline cache');
+assert.match(home, /location\.replace\('\.\.\/prosty\/'\)/, 'the Pages home opens the simplified version automatically on phones');
+assert.match(header, /assetRoot\(\)\}prosty\//, 'desktop site navigation links to the simplified page');
+assert.match(serviceWorker, /kl-www32-v20/);
+assert.match(serviceWorker, /'\.\/prosty\/'/, 'the simplified page is included in the offline cache');
 assert.match(serviceWorker, /assets\/vendor\/fullcalendar\/index\.global\.min\.js/, 'FullCalendar is available offline');
 assert.match(serviceWorker, /source-event-media\.json[\s\S]*source-event-text\.json/, 'approved image and text data are cached for offline use');
 assert.match(html, /assets\/vendor\/fullcalendar\/index\.global\.min\.js/, 'the simple page loads the local FullCalendar bundle');
 assert.match(html, /assets\/vendor\/fullcalendar\/pl\.global\.min\.js/, 'the simple page loads the Polish FullCalendar locale');
 assert.match(polishLocale, /code:"pl"/, 'the Polish locale is bundled locally');
-assert.match(html, /href="prosty\.html\?section=kalendarz"/, 'the header links directly to the event calendar');
+assert.match(html, /href="index\.html\?section=kalendarz"/, 'the header links directly to the event calendar');
 assert.match(script, /new CalendarClass\(mount, \{/, 'the calendar section initializes FullCalendar');
 assert.match(script, /locale: 'pl'/, 'FullCalendar uses Polish labels');
 assert.match(script, /dayGridMonth,timeGridWeek,listMonth/, 'the calendar offers month, week and list views');
-assert.match(script, /prosty\.html\?event=\$\{encodeURIComponent\(slug\)\}/, 'calendar events open the matching simple event details');
+assert.match(script, /index\.html\?event=\$\{encodeURIComponent\(slug\)\}/, 'calendar events open the matching simple event details');
 assert.match(css, /\.fullcalendar \.fc-toolbar-title/, 'FullCalendar is styled to match the simple page');
 
 const originalFetch = globalThis.fetch;
@@ -93,7 +93,7 @@ const setupBrowser = (search = '', mobile = true) => {
   const { document, window } = parseHTML(html);
   const media = { matches: mobile, addEventListener() {} };
   window.matchMedia = () => media;
-  window.__KOCIEWIE_ROOT__ = '';
+  window.__KOCIEWIE_ROOT__ = '../';
   window.__calendarInstances = [];
   window.FullCalendar = {
     Calendar: class {
@@ -112,7 +112,7 @@ const setupBrowser = (search = '', mobile = true) => {
   if (window.history) window.history.replaceState = () => {};
   globalThis.document = document;
   globalThis.window = window;
-  globalThis.location = { hostname: 'adrianmikigo-cloud.github.io', origin: 'https://adrianmikigo-cloud.github.io', pathname: '/01/www32/prosty.html', href: `https://kociewie.top/prosty.html${search}`, search };
+  globalThis.location = { hostname: 'adrianmikigo-cloud.github.io', origin: 'https://adrianmikigo-cloud.github.io', pathname: '/01/www32/prosty/index.html', href: `https://kociewie.top/prosty/index.html${search}`, search };
   const storage = new Map();
   globalThis.localStorage = { getItem: (key) => storage.get(key) || null, setItem: (key, value) => storage.set(key, String(value)), removeItem: (key) => storage.delete(key) };
   return { document, window, media, storage };
@@ -179,6 +179,9 @@ try {
   assert.ok(document.querySelector('.simple-detail__hero-image img')?.getAttribute('src')?.includes('270124-spektal-sensoryczny'), 'the detail image still uses the approved original photo');
   assert.equal(document.querySelector('.simple-detail__hero-image')?.getAttribute('href'), null, 'the artwork is no longer a link to the original graphic');
   assert.ok(document.querySelector('#simpleFooterNav a[href*=\"section=wydarzenia\"]'), 'the footer menu links back to the event list');
+  assert.ok(document.querySelector('.simple-detail__bullet-list:not(.simple-detail__fact-list)'), 'short source lines are rendered as a readable bullet list');
+  assert.match(document.querySelector('.simple-detail').textContent, /światła na sali/, 'list content is preserved');
+  assert.ok(document.querySelector('.simple-detail__key-line strong'), 'organizer and other practical labels are bold');
 
   setupBrowser('?event=kayah-i-harcerska-orkiestra-deta-ckis-tczew-2027');
   await import('../js/simple.js?kayah-detail-test');
@@ -220,17 +223,11 @@ try {
   assert.ok(share, 'the event has share controls');
   const whatsappHref = share.querySelector('.simple-share--whatsapp').getAttribute('href');
   assert.match(whatsappHref, /^https:\/\/wa\.me\/\?text=https%3A%2F%2F/, 'WhatsApp receives the canonical event URL');
-  assert.equal(new URL(whatsappHref).searchParams.get('text'), 'https://kociewie.top/wydarzenia/staszek-z-gor-goralski-wieczor-koled-w-tczewie-2026.html', 'WhatsApp receives only the bare event link, with no added text');
+  assert.equal(new URL(whatsappHref).searchParams.get('text'), 'https://kociewie.top/zwykla/wydarzenia/staszek-z-gor-goralski-wieczor-koled-w-tczewie-2026.html', 'WhatsApp receives only the bare event link, with no added text');
   assert.ok(share.querySelector('[data-share-messenger]'), 'Messenger sharing is available as a button');
   assert.equal(share.querySelector('.simple-share--facebook'), null, 'the old Facebook button is removed');
   assert.equal(share.querySelector('.simple-share--instagram'), null, 'the old Instagram button is removed');
 
-  setupBrowser('?event=pubquiz-w-swieciu-grudzien-2026');
-  await import('../js/simple.js?pubquiz-format-test');
-  const pubquizDetail = document.querySelector('.simple-detail');
-  assert.ok(pubquizDetail.querySelector('.simple-detail__bullet-list:not(.simple-detail__fact-list)'), 'short source lines are rendered as a readable bullet list');
-  assert.match(pubquizDetail.textContent, /nagrody pieniężne/, 'list content is preserved');
-  assert.ok(pubquizDetail.querySelector('.simple-detail__key-line strong'), 'organizer and other practical labels are bold');
   console.log('OK: simplified event pages combine clean full-width artwork, justified and structured text, plus WhatsApp and Messenger link sharing.');
 } finally {
   globalThis.fetch = originalFetch;

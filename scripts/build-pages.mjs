@@ -2,7 +2,7 @@
 /**
  * KOCIEWIE LIVE — generator statycznych podstron wydarzeń, sitemapy i manifestu.
  * Uruchomienie: node www32/scripts/build-pages.mjs
- * Wynik: www32/wydarzenia/<slug>.html, sitemap.xml, robots.txt, manifest.webmanifest
+ * Wynik: www32/zwykla/wydarzenia/<slug>.html, sitemap.xml, robots.txt, manifest.webmanifest
  *
  * Strony są w pełni statyczne (SEO, Open Graph, JSON-LD Event) i korzystają
  * z tego samego CSS/JS co aplikacja. Po wejściu app.js renderuje widok karty
@@ -84,7 +84,7 @@ const eventSchema = (event) => {
     eventStatus: event.status === 'cancelled' ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     inLanguage: 'pl-PL',
-    url: `${siteUrl}wydarzenia/${event.slug}.html`,
+    url: `${siteUrl}zwykla/wydarzenia/${event.slug}.html`,
     image: [eventImageUrl(event)],
     isAccessibleForFree: event.isFree === true,
     location: {
@@ -107,7 +107,7 @@ const eventSchema = (event) => {
 
 const pageTemplate = (event) => {
   const description = (event.shortDescription || event.description || '').slice(0, 300);
-  const canonical = `${siteUrl}wydarzenia/${event.slug}.html`;
+  const canonical = `${siteUrl}zwykla/wydarzenia/${event.slug}.html`;
   const dateLabel = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${event.startDate}T12:00:00Z`));
   return `<!DOCTYPE html>
 <html lang="pl" data-layout="event-premium" data-theme="midnight">
@@ -119,10 +119,10 @@ const pageTemplate = (event) => {
   <meta name="theme-color" content="#0b0e16">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="${canonical}">
-  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/icons/favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
-  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="KOCIEWIE LIVE">
   <meta property="og:locale" content="pl_PL">
@@ -147,26 +147,26 @@ const pageTemplate = (event) => {
         document.documentElement.setAttribute('data-layout', layout);
         document.documentElement.setAttribute('data-theme', theme);
       } catch (error) {}
-      window.__KOCIEWIE_ROOT__ = '../';
+      window.__KOCIEWIE_ROOT__ = '../../';
       window.__PRELOADED_EVENT_ID__ = ${JSON.stringify(event.slug)};
     })();
   </script>
-  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
-  <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/components.css">
-  <link rel="stylesheet" href="../css/calendar.css">
-  <link rel="stylesheet" href="../css/map.css">
-  <link rel="stylesheet" href="../css/views.css">
-  <link rel="stylesheet" href="../css/layouts.css">
-  <link rel="stylesheet" href="../css/pages.css">
-  <link rel="stylesheet" href="../css/responsive.css">
-  <link rel="stylesheet" href="../css/features.css">
-  <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/calendar.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/views.css">
+  <link rel="stylesheet" href="../../css/layouts.css">
+  <link rel="stylesheet" href="../../css/pages.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/features.css">
+  <link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">
   <script type="application/ld+json">${JSON.stringify(eventSchema(event))}</script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -198,15 +198,15 @@ const pageTemplate = (event) => {
   <footer class="site-footer" id="siteFooter"></footer>
   <div class="drawer-scrim" id="siteScrim"></div>
   <div id="customizerRoot"></div>
-  <script src="../assets/vendor/lenis.min.js" defer></script>
-  <script src="../assets/vendor/leaflet/leaflet.js" defer></script>
-  <script type="module" src="../js/app.js"></script>
+  <script src="../../assets/vendor/lenis.min.js" defer></script>
+  <script src="../../assets/vendor/leaflet/leaflet.js" defer></script>
+  <script type="module" src="../../js/app.js"></script>
 </body>
 </html>
 `;
 };
 
-const outDir = path.join(root, 'wydarzenia');
+const outDir = path.join(root, 'zwykla', 'wydarzenia');
 await mkdir(outDir, { recursive: true });
 for (const event of events) {
   await writeFile(path.join(outDir, `${event.slug}.html`), pageTemplate(event), 'utf8');
@@ -216,15 +216,15 @@ for (const event of events) {
 const known = new Set(events.map((event) => `${event.slug}.html`));
 for (const file of await readdir(outDir)) {
   if (file.endsWith('.html') && !known.has(file)) {
-    console.warn(`Osierocona podstrona: wydarzenia/${file} (nie usuwam automatycznie)`);
+    console.warn(`Osierocona podstrona: zwykla/wydarzenia/${file} (nie usuwam automatycznie)`);
   }
 }
 
 const lastmod = site.dataUpdatedAt || '2026-12-01';
 const urls = [
-  { loc: siteUrl, priority: '1.0', changefreq: 'daily' },
+  { loc: `${siteUrl}zwykla/`, priority: '1.0', changefreq: 'daily' },
   ...events.map((event) => ({
-    loc: `${siteUrl}wydarzenia/${event.slug}.html`,
+    loc: `${siteUrl}zwykla/wydarzenia/${event.slug}.html`,
     priority: event.featured ? '0.8' : '0.6',
     changefreq: event.status === 'cancelled' ? 'yearly' : 'weekly',
     image: eventImageUrl(event),
@@ -265,7 +265,7 @@ await writeFile(
       description: site.description,
       lang: 'pl-PL',
       dir: 'ltr',
-      start_url: './',
+      start_url: './zwykla/',
       scope: './',
       display: 'standalone',
       display_override: ['standalone', 'minimal-ui'],
@@ -279,8 +279,8 @@ await writeFile(
         { src: 'assets/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       ],
       shortcuts: [
-        { name: 'Planer weekendowy', short_name: 'Plan weekend', url: './index.html#/planer', icons: [{ src: 'assets/icons/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] },
-        { name: 'Ulubione wydarzenia', short_name: 'Ulubione', url: './index.html#/wydarzenia?ulubione=1', icons: [{ src: 'assets/icons/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] },
+        { name: 'Planer weekendowy', short_name: 'Plan weekend', url: './zwykla/index.html#/planer', icons: [{ src: 'assets/icons/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] },
+        { name: 'Ulubione wydarzenia', short_name: 'Ulubione', url: './zwykla/index.html#/wydarzenia?ulubione=1', icons: [{ src: 'assets/icons/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] },
       ],
     },
     null,
@@ -289,4 +289,4 @@ await writeFile(
   'utf8',
 );
 
-console.log(`Wygenerowano ${events.length} podstron w wydarzenia/ + sitemap.xml, robots.txt, manifest.webmanifest.`);
+console.log(`Wygenerowano ${events.length} podstron w zwykla/wydarzenia/ + sitemap.xml, robots.txt, manifest.webmanifest.`);

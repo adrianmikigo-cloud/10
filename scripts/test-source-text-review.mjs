@@ -48,7 +48,7 @@ const detailView = await readFile(new URL('../js/views/detail.js', import.meta.u
 assert.match(detailView, /event\.sourceArticleText/);
 assert.match(detailView, /event\.sourceArticleImages/);
 assert.match(detailView, /if \(!unique\.length\) return ''/);
-const reviewPage = await readFile(new URL('../source-text-review.html', import.meta.url), 'utf8');
+const reviewPage = await readFile(new URL('../zwykla/source-text-review.html', import.meta.url), 'utf8');
 assert.match(reviewPage, /Zatwierdzam poniższy, poprawiony tekst/);
 assert.match(reviewPage, /Pobierz JSON/);
 assert.match(reviewPage, /localStorage/);

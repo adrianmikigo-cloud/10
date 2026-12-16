@@ -235,7 +235,7 @@ export function render(root, ctx) {
   const config = getConfig();
   const related = relatedEvents(event, 3);
   const methods = { cleanup: [] };
-  const staticUrl = `${getSiteUrl()}wydarzenia/${event.slug}.html`;
+  const staticUrl = `${getSiteUrl()}zwykla/wydarzenia/${event.slug}.html`;
 
   root.innerHTML = `<div class="view view--detail">
     <section class="detail-hero">

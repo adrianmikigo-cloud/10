@@ -50,7 +50,7 @@ async function showNotification(registration, reminder) {
     icon: new URL('../assets/icons/favicon.svg', import.meta.url).href,
     badge: new URL('../assets/icons/favicon.svg', import.meta.url).href,
     tag: `kl-reminder-${reminder.eventId}`,
-    data: { url: new URL(`index.html#/wydarzenie/${encodeURIComponent(reminder.eventId)}`, registration?.scope || new URL('../', import.meta.url)).href },
+    data: { url: new URL(`zwykla/index.html#/wydarzenie/${encodeURIComponent(reminder.eventId)}`, registration?.scope || new URL('../', import.meta.url)).href },
   };
   if (registration?.showNotification) {
     await registration.showNotification('Przypomnienie · KOCIEWIE LIVE', options);

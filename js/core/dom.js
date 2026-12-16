@@ -67,17 +67,40 @@ export function createElement(tag, attrs = {}, html = '') {
   return el;
 }
 
-/** Bazowy prefiks ścieżek (statyczne podstrony wydarzeń leżą w /wydarzenia/). */
+/** Bazowy prefiks ścieżek względem korzenia serwisu (karty leżą w /zwykla/wydarzenia/). */
 export function assetRoot() {
   return typeof window !== 'undefined' && window.__KOCIEWIE_ROOT__ ? window.__KOCIEWIE_ROOT__ : '';
+}
+
+/** Czy bieżący dokument to indeks aplikacji (/zwykla/ albo /zwykla/index.html)? */
+function onAppIndex() {
+  const root = assetRoot();
+  if (!root) return true;
+  try {
+    const here = new URL(window.location.href);
+    const there = new URL(`${root}zwykla/index.html`, window.location.href);
+    const norm = (url) => url.pathname.replace(/index\.html$/, '');
+    return norm(here) === norm(there);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Link do indeksu aplikacji. Na samym indeksie zwraca samą kotwicę (bez
+ * przeładowania przez przekierowanie w korzeniu), gdzie indziej — prefiks.
+ */
+export function indexLink(hash) {
+  const root = assetRoot();
+  if (!root || onAppIndex()) return hash;
+  return `${root}zwykla/index.html${hash}`;
 }
 
 /** Link do widoku aplikacji — działa też ze statycznych podstron wydarzeń. */
 export function href(route = '/') {
   const clean = route.startsWith('#') ? route.slice(1) : route;
   const hash = `#${clean.startsWith('/') ? clean : `/${clean}`}`;
-  const root = assetRoot();
-  return root ? `${root}index.html${hash}` : hash;
+  return indexLink(hash);
 }
 
 export function classNames(...parts) {

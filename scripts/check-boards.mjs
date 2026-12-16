@@ -1,6 +1,6 @@
 // Plansze 4K są wykrywane na stronie przez nazwę pliku: <slug>-4k-left.jpg.
 // Ten test pilnuje, aby slug w nazwie odpowiadał wydarzeniu w data/events.json
-// (i aby panel miał parę plików), żeby linki na plansze.html nie prowadziły
+// (i aby panel miał parę plików), żeby linki na zwykla/plansze.html nie prowadziły
 // do 404 po zmianie nazwy wydarzenia.
 import fs from 'node:fs';
 import path from 'node:path';

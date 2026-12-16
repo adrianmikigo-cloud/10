@@ -303,7 +303,7 @@ export function render(root, ctx) {
     setDocumentMeta({
       title: `${hasActiveFilters(next) ? `${summaryText(next)} — ` : ''}Wydarzenia w Kociewiu | ${getStats().upcoming} nadchodzących`,
       description: `${nextResult.total} wydarzeń w Kociewiu według wybranych filtrów. Kalendarz, mapa i linki do oficjalnych źródeł.`,
-      canonical: `${getSiteUrl()}index.html${buildHash('/wydarzenia', next)}`,
+      canonical: `${getSiteUrl()}zwykla/index.html${buildHash('/wydarzenia', next)}`,
     });
   };
 
@@ -609,7 +609,7 @@ export function render(root, ctx) {
   setDocumentMeta({
     title: `Wydarzenia w Kociewiu${hasActiveFilters(params) ? ` — ${summaryText(params)}` : ''}`,
     description: `${result.total} wydarzeń w Kociewiu: koncerty, jarmarki, teatr, sport i wydarzenia rodzinne. Filtry daty, kategorii i miejscowości.`,
-    canonical: `${getSiteUrl()}index.html#/wydarzenia`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/wydarzenia`,
   });
 
   syncPanels([page.querySelector('.listing__aside .filters'), page.querySelector('.filters-drawer .filters')].filter(Boolean), params);

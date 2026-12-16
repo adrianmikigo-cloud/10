@@ -62,12 +62,12 @@ export function renderIndex(root, ctx) {
   setDocumentMeta({
     title: 'Aktualności i zapowiedzi z Kociewia | KOCIEWIE LIVE',
     description: 'Lokalne aktualności, zapowiedzi wydarzeń i informacje redakcyjne z Kociewia. Każdy materiał ze źródłem.',
-    canonical: `${getSiteUrl()}index.html#/aktualnosci`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/aktualnosci`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'Aktualności z Kociewia',
-      url: `${getSiteUrl()}index.html#/aktualnosci`,
+      url: `${getSiteUrl()}zwykla/index.html#/aktualnosci`,
       inLanguage: 'pl-PL',
     },
   });
@@ -147,7 +147,7 @@ export function renderDetail(root, ctx) {
   setDocumentMeta({
     title: `${item.title} | KOCIEWIE LIVE`,
     description: item.lead,
-    canonical: `${getSiteUrl()}index.html#/aktualnosci/${item.id}`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/aktualnosci/${item.id}`,
     image: `${getSiteUrl()}${item.image}`,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -160,7 +160,7 @@ export function renderDetail(root, ctx) {
       author: { '@type': 'Organization', name: 'KOCIEWIE LIVE' },
       publisher: { '@type': 'Organization', name: 'KOCIEWIE LIVE' },
       sourceOrganization: { '@type': 'Organization', name: item.sourceName, url: item.sourceUrl },
-      mainEntityOfPage: `${getSiteUrl()}index.html#/aktualnosci/${item.id}`,
+      mainEntityOfPage: `${getSiteUrl()}zwykla/index.html#/aktualnosci/${item.id}`,
     },
   });
   refreshReveals(page);

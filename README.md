@@ -22,17 +22,17 @@ Nie otwieraj `index.html` bezpośrednio z dysku (`file://`) — przeglądarka za
 
 ## Prosty widok i FullCalendar
 
-`prosty.html` jest uproszczonym katalogiem wydarzeń. Adres
-`prosty.html?section=kalendarz` otwiera interaktywny kalendarz imprez oparty na
+`prosty/index.html` (katalog `prosty/`) jest uproszczonym katalogiem wydarzeń.
+Adres `prosty/?section=kalendarz` otwiera interaktywny kalendarz imprez oparty na
 lokalnie dołączonym **FullCalendar 6.1.22** (miesiąc / tydzień / lista, polska
 lokalizacja, filtry kategorii, miejscowości i wyszukiwarka). Kliknięcie wpisu
-prowadzi do `prosty.html?event=<slug>`. Biblioteka i polski plik locale znajdują się
+prowadzi do `prosty/?event=<slug>`. Biblioteka i polski plik locale znajdują się
 w `assets/vendor/fullcalendar/`, więc kalendarz nie zależy od zewnętrznego CDN i
 jest buforowany przez service workera.
 
 ## Osobna akceptacja treści i multimediów
 
-`zatwierdzanie.html` jest samodzielną, nieindeksowaną kolejką akceptacji opartą na
+`zwykla/zatwierdzanie.html` jest samodzielną, nieindeksowaną kolejką akceptacji opartą na
 `data/events.json`. Dla każdego z 51 aktualnych wydarzeń pozwala osobno ocenić:
 
 - **treść** — tytuł, krótki opis i pełny opis,
@@ -49,16 +49,42 @@ Eksport `kociewie-content-approval-v1` ma zawsze `autoPublish: false`. Jest
 raportem do ręcznej weryfikacji, a nie mechanizmem publikacji — nie nadpisuje
 `data/events.json`. Strona nie ma logowania, więc nie należy traktować jej jako
 zabezpieczonego panelu administracyjnego. Edycja robocza pozostaje w
-`prosty-admin.html`, a przegląd kandydatów ze źródeł w `event-review.html`.
+`prosty/admin.html`, a przegląd kandydatów ze źródeł w `zwykla/event-review.html`.
+
+## Dwie wersje stron
+
+Serwis ma dwie wersje interfejsu w osobnych katalogach:
+
+- **`zwykla/`** — pełny portal (hash routing, 10 układów × 7 motywów, mapa,
+  kalendarz, statyczne karty wydarzeń) wraz ze stronami redakcyjnymi
+  (`zatwierdzanie.html`, `event-review.html`, `source-*-review.html`,
+  `linki-do-wydarzen.html`, `plansze.html`),
+- **`prosty/`** — uproszczony, szybki widok (`index.html`) i edycja robocza
+  (`admin.html`).
+
+W katalogu głównym zostaje wyłącznie `index.html` z przekierowaniem do
+`zwykla/` (zachowuje zapytanie i kotwicę, więc stare zakładki z hash routingiem
+działają dalej) oraz pliki wspólne: `css/`, `js/`, `data/`, `assets/`,
+`sw.js`, `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, `404.html`.
 
 ## Struktura
 
 ```
 www32/
-├── index.html                 # powłoka aplikacji (hash routing)
-├── wydarzenia/<slug>.html     # 51 statycznych kart wydarzeń (SEO + JSON-LD)
+├── index.html                 # przekierowanie do zwykla/ (zachowuje ?query i #hash)
+├── zwykla/                    # zwykła wersja portalu
+│   ├── index.html             # powłoka aplikacji (hash routing)
+│   ├── wydarzenia/<slug>.html # 51 statycznych kart wydarzeń (SEO + JSON-LD)
+│   ├── zatwierdzanie.html     # kolejka akceptacji treści i multimediów
+│   ├── event-review.html      # wspólny przegląd wydarzeń, zdjęć i tekstów
+│   ├── source-media-review.html, source-text-review.html
+│   ├── linki-do-wydarzen.html # katalog linków źródłowych i biletowych
+│   └── plansze.html           # plansze promocyjne 4K
+├── prosty/                    # uproszczona wersja widoku
+│   ├── index.html             # uproszczony kalendarz + FullCalendar
+│   └── admin.html             # edycja robocza wydarzeń
 ├── 404.html
-├── sitemap.xml, robots.txt, manifest.webmanifest
+├── sitemap.xml, robots.txt, manifest.webmanifest, sw.js
 ├── css/                       # fonts, tokens, base, components, calendar, map,
 │                              # views, layouts, pages, responsive
 ├── js/

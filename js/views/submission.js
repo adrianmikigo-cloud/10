@@ -149,7 +149,7 @@ export function render(root) {
   });
   window.addEventListener('kl:submissions', paintQueue);
   paintQueue();
-  setDocumentMeta({ title: 'Zgłoś wydarzenie | KOCIEWIE LIVE', description: 'Zgłoś wydarzenie na Kociewiu do ręcznej weryfikacji redakcji.', canonical: `${getSiteUrl()}index.html#/zglos-wydarzenie` });
+  setDocumentMeta({ title: 'Zgłoś wydarzenie | KOCIEWIE LIVE', description: 'Zgłoś wydarzenie na Kociewiu do ręcznej weryfikacji redakcji.', canonical: `${getSiteUrl()}zwykla/index.html#/zglos-wydarzenie` });
   refreshReveals(page);
   return () => window.removeEventListener('kl:submissions', paintQueue);
 }

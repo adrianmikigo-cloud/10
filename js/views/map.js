@@ -204,12 +204,12 @@ export function render(root, ctx) {
   setDocumentMeta({
     title: 'Mapa wydarzeń w Kociewiu | KOCIEWIE LIVE',
     description: 'Interaktywna mapa wydarzeń w Kociewiu: koncerty, jarmarki, teatr, sport. Kolor znacznika oznacza kategorię, kliknięcie prowadzi do karty wydarzenia.',
-    canonical: `${getSiteUrl()}index.html#/mapa`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/mapa`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'Mapa wydarzeń w Kociewiu',
-      url: `${getSiteUrl()}index.html#/mapa`,
+      url: `${getSiteUrl()}zwykla/index.html#/mapa`,
       inLanguage: 'pl-PL',
     },
   });

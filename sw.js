@@ -1,11 +1,11 @@
-const VERSION = 'kl-www32-v19';
+const VERSION = 'kl-www32-v20';
 const CORE_CACHE = `${VERSION}-core`;
 const DATA_CACHE = `${VERSION}-data`;
 const IMAGE_CACHE = `${VERSION}-images`;
 const MAX_IMAGES = 120;
 
 const CORE_FILES = [
-  './', './index.html', './prosty.html', './manifest.webmanifest', './assets/icons/favicon.svg',
+  './', './index.html', './zwykla/', './zwykla/index.html', './prosty/', './prosty/index.html', './manifest.webmanifest', './assets/icons/favicon.svg',
   './assets/vendor/fullcalendar/index.global.min.js', './assets/vendor/fullcalendar/pl.global.min.js',
   './assets/vendor/lenis.min.js', './assets/vendor/leaflet/leaflet.js', './assets/vendor/leaflet/leaflet.css',
   './assets/vendor/leaflet/images/layers.png', './assets/vendor/leaflet/images/layers-2x.png',
@@ -95,7 +95,7 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       } catch {
-        return (await caches.match(request, { ignoreSearch: true })) || (await caches.match(scopedUrl('./index.html')));
+        return (await caches.match(request, { ignoreSearch: true })) || (await caches.match(scopedUrl('./zwykla/index.html')));
       }
     })());
     return;

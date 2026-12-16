@@ -65,12 +65,12 @@ export function renderIndex(root, ctx) {
   setDocumentMeta({
     title: 'Kategorie wydarzeń w Kociewiu | KOCIEWIE LIVE',
     description: 'Koncerty, teatr, sport, jarmarki, warsztaty i wydarzenia rodzinne — przeglądaj kategorie wydarzeń w Kociewiu.',
-    canonical: `${getSiteUrl()}index.html#/kategorie`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/kategorie`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'Kategorie wydarzeń w Kociewiu',
-      url: `${getSiteUrl()}index.html#/kategorie`,
+      url: `${getSiteUrl()}zwykla/index.html#/kategorie`,
       inLanguage: 'pl-PL',
     },
   });
@@ -138,12 +138,12 @@ export function renderDetail(root, ctx) {
   setDocumentMeta({
     title: `${category.label} w Kociewiu — wydarzenia | KOCIEWIE LIVE`,
     description: `${category.description || category.label} — ${events.length} nadchodzących wydarzeń w Kociewiu. Daty, miejsca i linki do źródeł.`,
-    canonical: `${getSiteUrl()}index.html#/kategoria/${id}`,
+    canonical: `${getSiteUrl()}zwykla/index.html#/kategoria/${id}`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: `${category.label} w Kociewiu`,
-      url: `${getSiteUrl()}index.html#/kategoria/${id}`,
+      url: `${getSiteUrl()}zwykla/index.html#/kategoria/${id}`,
       inLanguage: 'pl-PL',
     },
   });

@@ -92,11 +92,11 @@ katalog `www32/assets/generated/`). Adres pliku:
 
 `https://kociewie.top/assets/generated/boards/<slug>-4k-<wariant>.jpg`
 
-Wszystkie pliki są też dostępne w przeglądarce jako osobna strona z karuzelą i pobieraniem: [plansze.html](plansze.html) (np. `https://kociewie.top/plansze.html`). Poza karuzelą strona ma pasek wyszukiwania i filtra miejscowości: wpisuje się tytuł, miejsce lub organizatora (z podpowiedziami), a lista kart i karuzela aktualizują się natychmiast; przycisk `/` przenosi fokus do wyszukiwarki.
+Wszystkie pliki są też dostępne w przeglądarce jako osobna strona z karuzelą i pobieraniem: [zwykla/plansze.html](zwykla/plansze.html) (np. `https://kociewie.top/zwykla/plansze.html`). Poza karuzelą strona ma pasek wyszukiwania i filtra miejscowości: wpisuje się tytuł, miejsce lub organizatora (z podpowiedziami), a lista kart i karuzela aktualizują się natychmiast; przycisk `/` przenosi fokus do wyszukiwarki.
 
 ## Miniatury
 
-Galeria na `plansze.html` używa miniatur 512×384 z katalogu
+Galeria na `zwykla/plansze.html` używa miniatur 512×384 z katalogu
 `assets/generated/boards-thumbs/` (`<slug>-thumb.jpg`), żeby strona nie
 ładowalała pełnych plików 4K. Generuje je `scripts/boards/make-thumbs.sh`
 (ImageMagick, `-resize 512x384! -quality 82`); test `check-boards.mjs` pilnuje,
