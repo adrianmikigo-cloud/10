@@ -1,0 +1,109 @@
+[
+  {
+    "id": "noworoczny-repertuar-sck-2027",
+    "type": "kalendarz",
+    "typeLabel": "Kalendarz",
+    "title": "Noworoczny repertuar Sali „Sokół”: Koncert Wiedeński z Gwiazdami",
+    "lead": "6 stycznia 2027 o 17:00 Starogardzkie Centrum Kultury zaprasza na galę walców, arii operetkowych i przebojów musicalowych. Bilet: 90 zł.",
+    "body": [
+      "Koncert Noworoczny 2027 to jedna z pierwszych propozycji nowego roku w Starogardzie Gdańskim. Cena biletu — 90 zł — pochodzi z opisu wydarzenia w źródle.",
+      "Sprzedaż i regulamin biletu prowadzi Starogardzkie Centrum Kultury."
+    ],
+    "eventId": "koncert-noworoczny-2027-sala-sokol-starogard",
+    "image": "assets/posters/jpg/sck-koncert-noworoczny.jpg",
+    "sourceName": "Starogardzkie Centrum Kultury",
+    "sourceUrl": "https://sck.starogard.pl/wydarzenia/koncert-noworoczny/",
+    "addedAt": "2026-12-01",
+    "tags": [
+      "Starogard Gdański",
+      "Koncerty",
+      "2027"
+    ]
+  },
+  {
+    "id": "kayah-ckis-tczew-styczen-2027",
+    "type": "zapowiedz",
+    "typeLabel": "Zapowiedź",
+    "title": "Kayah i Harcerska Orkiestra Dęta wystąpią w CKiS w Tczewie",
+    "lead": "8 stycznia 2027 o 17:00 w sali widowiskowej Centrum Kultury i Sztuki w Tczewie odbędzie się noworoczny projekt łączący wokalistkę z tczewską orkiestrą.",
+    "body": [
+      "Wydarzenie zostało opublikowane w regionalnym kalendarzu kociewie24.eu z godziną rozpoczęcia 17:00.",
+      "Informacje o biletach i ewentualnych zmianach publikuje organizator — Centrum Kultury i Sztuki w Tczewie."
+    ],
+    "eventId": "kayah-i-harcerska-orkiestra-deta-ckis-tczew-2027",
+    "image": "assets/images/jpg/tczew-wisla-panorama.jpg",
+    "sourceName": "Kociewie24.eu — LOT Kociewie",
+    "sourceUrl": "https://kociewie24.eu/wydarzenie/kayah-i-harcerska-orkiestra-deta-na-scenie-ckis-w-tczewie/",
+    "addedAt": "2026-12-01",
+    "tags": [
+      "Tczew",
+      "Koncerty",
+      "2027"
+    ]
+  },
+  {
+    "id": "finał-wosp-pelplin-2027",
+    "type": "kalendarz",
+    "typeLabel": "Kalendarz",
+    "title": "35. Finał WOŚP w Pelplinie — 31 stycznia 2027",
+    "lead": "Miejski Ośrodek Kultury w Pelplinie zapowiada kolejny finał Wielkiej Orkiestry Świątecznej Pomocy. Data: 31 stycznia 2027.",
+    "body": [
+      "Wpis pochodzi z repertuaru MOK Pelplin. Portal nie podaje kwoty zbiórki ani programu, których organizator jeszcze nie opublikował.",
+      "Aktualności sztabu publikuje Miejski Ośrodek Kultury w Pelplinie."
+    ],
+    "eventId": null,
+    "image": "assets/images/jpg/pelplin-jarmark-cysterski.jpg",
+    "sourceName": "Miejski Ośrodek Kultury w Pelplinie",
+    "sourceUrl": "https://mok.pelplin.pl/",
+    "addedAt": "2026-12-01",
+    "tags": [
+      "Pelplin",
+      "Społeczność",
+      "2027"
+    ]
+  },
+  {
+    "id": "jak-zglaszac-wydarzenia",
+    "type": "informacja",
+    "typeLabel": "Informacja",
+    "title": "Jak zgłosić wydarzenie do portalu KOCIEWIE LIVE",
+    "lead": "Portal zbiera wyłącznie wydarzenia z jawnym źródłem. Zgłoszenie wymaga daty, miejsca, organizatora i linku do oficjalnej publikacji.",
+    "body": [
+      "Każdy rekord w bazie ma pole sourceUrl prowadzące do strony organizatora lub regionalnego kalendarza. Dzięki temu można zweryfikować godzinę, cenę i ewentualne zmiany.",
+      "W wersji statycznej (GitHub Pages) zgłoszenia przyjmujemy przez zgłoszenie w repozytorium projektu. Formularz w sekcji Kontakt przygotowuje treść zgłoszenia i nie wysyła danych na serwer.",
+      "Redakcja nie publikuje wydarzeń bez źródła, nie dopisuje godzin ani cen, a przy braku danych wyświetla komunikat „Sprawdź szczegóły u organizatora”."
+    ],
+    "eventId": null,
+    "image": "assets/images/jpg/starogard-rynek-ratusz.jpg",
+    "sourceName": "Redakcja KOCIEWIE LIVE",
+    "sourceUrl": "https://github.com/adrianmikigo-cloud/01/issues",
+    "addedAt": "2026-12-01",
+    "tags": [
+      "Portal",
+      "Zasady",
+      "Dane"
+    ]
+  },
+  {
+    "id": "baza-51-wydarzen-14-zrodel",
+    "type": "informacja",
+    "typeLabel": "Informacja",
+    "title": "Baza portalu: 51 nadchodzących i trwających wydarzeń z 14 źródeł regionalnych",
+    "lead": "W bazie znajdują się aktualne wydarzenia z powiatów starogardzkiego, tczewskiego i świeckiego — od koncertów i teatru po biegi, jarmarki i warsztaty.",
+    "body": [
+      "Dane pochodzą z oficjalnych serwisów instytucji kultury, samorządów i klubów sportowych oraz z regionalnego kalendarza LOT Kociewie. Każdy rekord zawiera datę kontroli i prowadzący do źródła link.",
+      "Wydarzenia bez potwierdzonej godziny mają puste pole czasu — interfejs nie uzupełnia go domyślną wartością. Podobnie cena: brak ceny w źródle oznacza komunikat „Sprawdź szczegóły u organizatora”.",
+      "Po zakończeniu wydarzenia rekord jest usuwany z aktywnego katalogu i z powiązanych materiałów. Rejestr źródeł wraz z zakresem i statusem dostępności znajduje się w zakładce Źródła danych."
+    ],
+    "eventId": null,
+    "image": "assets/images/jpg/grodzisko-owidz-panorama.jpg",
+    "sourceName": "Redakcja KOCIEWIE LIVE",
+    "sourceUrl": "https://github.com/adrianmikigo-cloud/01",
+    "addedAt": "2026-12-01",
+    "tags": [
+      "Portal",
+      "Dane",
+      "Kociewie"
+    ]
+  }
+]
